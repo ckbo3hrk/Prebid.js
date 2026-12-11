@@ -8,9 +8,20 @@ Maintainer: prebid-dev@adkernel.com
 
 # Description
 
-Connects to AdKernel Ad Delivery Network
-Banner and video formats are supported.
+Connects to AdKernel Ad Delivery Network over OpenRTB 2.5.
+Banner, video and native formats are supported.
 
+
+# Bid Params
+
+| Name          | Scope    | Description                                       | Example  | Type     |
+|---------------|--------------------|-----------------------------------------------------------------------------------------------------------------------------------------|----------|----------|
+| `exchange` | required | Exchange ID. Takes precedence over `pubId` when both are provided. Currently supported only by the Prebid.js adapter.  | 1111| number|
+| `pubId`     | required (legacy) | Legacy publisher ID. Used by the Prebid.js adapter only when `exchange` is not provided. Required by the current Prebid Server adapter. | 2222   | number|
+| `host`      | optional         | Ad network host. Defaults to `tag.adkernel.com`. Applies only to the Prebid.js adapter.| `tag.adkernel.com`| string   |
+
+For Prebid.js, provide at least one of `exchange` or `pubId`.
+For Prebid Server, provide `pubId`; `exchange` is not currently supported.
 
 # Test Parameters
 ```
@@ -27,8 +38,8 @@ var adUnits = [{
     bids: [{
         bidder: 'adkernelAdn',
         params: {
-            pubId: 50357,
-            host: 'dsp-staging.adkernel.com'
+            exchange: 50357,
+            host: 'dsp.adkernel.com'
         }
     }]
 }, {
@@ -42,8 +53,8 @@ var adUnits = [{
     bids: [{
         bidder: 'adkernelAdn',
         params: {
-            pubId: 50357,
-            host: 'dsp-staging.adkernel.com'
+            exchange: 50357,
+            host: 'dsp.adkernel.com'
         }
     }]
 }];
